@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b14">
+<title>پلتفرم یکپارچه پایش، تحلیل و هوشمندسازی بیمارستان نور شهریار | پیشنهاد فنی و اجرایی پژوهشکده سپه</title>
+<meta name="description" content="پیشنهاد فنی و اجرایی پلتفرم یکپارچه پایش، تحلیل و هوشمندسازی بیمارستان تخصصی و فوق‌تخصصی نور شهریار؛ از داده‌های پراکنده تا تصمیم مدیریتی قابل اقدام — ارائه‌شده توسط پژوهشکده سپه (پژوهشگاه مواد و انرژی)">
+<link rel="icon" href="{{IMG_SEPEH_EMBLEM}}">
+<style>
+/* ============================================================
+   FONTS — Peyda (اصلی) + Vazirmatn (fallback)
+   فایل‌های Peyda را در پوشه fonts/ قرار دهید (نام‌ها مطابق زیر)
+   ============================================================ */
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-100.woff2") format("woff2");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-300.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Peyda";src:url("fonts/Peyda-900.woff2") format("woff2");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Vazirmatn";src:url("{{FONT_VAZIR}}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+</style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ======================= SVG ICON SPRITE ======================= -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-hub" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.6"/><circle cx="12" cy="20" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/><path d="M12 7.6V5.6M12 18.4v-2M7.6 12H5.6M18.4 12h-2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7" rx="1"/><rect x="11" y="7" width="3" height="11" rx="1"/><rect x="16" y="13" width="3" height="5" rx="1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3.2 4 1.8 4.5 4.3"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.6 9.6l4.8 4.8"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M6 9v3h12V9M12 12v3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.4-2h5.6l1.4 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4h1.5A2.5 2.5 0 0 1 4 13.5v-7Z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h7A1.5 1.5 0 0 1 14 5.5V21"/><path d="M14 10h4.5A1.5 1.5 0 0 1 20 11.5V21M2.5 21h19"/><path d="M7 8h4M7 12h4M7 16h4M17 14h.01M17 17.5h.01"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.5-3.6 3-5.5 6.5-5.5 1.2 0 2.3.2 3.2.7"/><path d="m15 17 2 2 4-4.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4.5"/><path d="m11.5 10.5 8-8M16 6l2.5 2.5M13.5 8.5 16 11"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9.5 3.5A3 3 0 0 0 6.5 6a3 3 0 0 0-2.2 4.6A3 3 0 0 0 4 15.5 3.2 3.2 0 0 0 7.3 20a3 3 0 0 0 5.2 0V5.3a3 3 0 0 0-3-1.8Z"/><path d="M14.5 3.5A3 3 0 0 1 17.5 6a3 3 0 0 1 2.2 4.6 3 3 0 0 1 .3 4.9 3.2 3.2 0 0 1-3.3 4.5 3 3 0 0 1-5.2 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10Z"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18v-7h18v7M3 11V6M3 15h18"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/></symbol>
+</svg>
+
+<!-- ======================= BACKGROUND LAYERS ======================= -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="bg-noise"></div>
+</div>
+<div class="progress" id="progress"></div>
+
+<!-- ======================= NAV ======================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand brand-sepeh" aria-label="پژوهشکده سپه">
+      <img src="{{IMG_SEPEH_EMBLEM}}" alt="آرم پژوهشکده سپه" class="brand-img">
+      <span class="brand-txt"><b>پژوهشکده سپه</b><small>پژوهشگاه مواد و انرژی · مجری طرح</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#vision">چشم‌انداز</a></li>
+      <li><a href="#architecture">معماری</a></li>
+      <li><a href="#domains">حوزه‌ها</a></li>
+      <li><a href="#ai">هوش مصنوعی</a></li>
+      <li><a href="#security">امنیت</a></li>
+      <li><a href="#phasing">فاز و بودجه</a></li>
+      <li><a href="#risks">ریسک‌ها</a></li>
+      <li><a href="#decisions">تصمیم‌ها</a></li>
+    </ul>
+    <div class="nav-end">
+      <button type="button" class="search-trigger" id="searchOpen" aria-label="جست‌وجو در سایت" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.5"/><path d="m16 16 4 4"/></svg><span>جست‌وجو</span><kbd>⌘ K</kbd></button>
+      <a href="#top" class="brand brand-noor" aria-label="بیمارستان نور شهریار">
+        <img src="{{IMG_NOOR}}" alt="بیمارستان تخصصی و فوق‌تخصصی نور شهریار" class="brand-img-noor">
+      </a>
+      <a href="#decisions" class="btn btn-primary btn-sm magnetic"><span>درخواست جلسه</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button class="nav-toggle" id="navToggle" aria-label="منو" aria-expanded="false"><svg class="ic ic-menu"><use href="#i-menu"/></svg><svg class="ic ic-x"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <ul>
+      <li><a href="#vision"><span>۰۱</span>چشم‌انداز</a></li>
+      <li><a href="#architecture"><span>۰۲</span>معماری سامانه</a></li>
+      <li><a href="#domains"><span>۰۳</span>حوزه‌های اولویت‌دار</a></li>
+      <li><a href="#ai"><span>۰۴</span>سطوح هوش مصنوعی</a></li>
+      <li><a href="#security"><span>۰۵</span>امنیت و حاکمیت داده</a></li>
+      <li><a href="#phasing"><span>۰۶</span>فازبندی و بودجه</a></li>
+      <li><a href="#risks"><span>۰۷</span>ریسک‌های پروژه</a></li>
+      <li><a href="#decisions"><span>۰۸</span>درخواست تصمیم</a></li>
+    </ul>
+    <div class="nav-mobile-foot">
+      <img src="{{IMG_SEPEH_EMBLEM}}" alt="پژوهشکده سپه">
+      <img src="{{IMG_NOOR}}" alt="بیمارستان نور شهریار" class="nm-noor">
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="hero">
+  <canvas id="net" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="pill reveal" data-reveal="up">
+        <span class="pill-dot"></span>
+        پیشنهاد فنی و اجرایی · چارچوب مبتنی بر RFP ارسالی · نسخه جلسه مدیریت
+      </div>
+      <h1 class="hero-title reveal" data-reveal="up" data-delay="80">
+        پلتفرم یکپارچه<br>
+        <span class="grad-cyan">پایش، تحلیل</span> و <span class="grad-gold">هوشمندسازی</span><br>
+        بیمارستان
+      </h1>
+      <p class="hero-sub reveal" data-reveal="up" data-delay="160">
+        از <b>داده‌های پراکنده</b> تا <b>تصمیم مدیریتی قابل اقدام</b>؛ برای بیمارستان تخصصی و فوق‌تخصصی نور شهریار — بدون جایگزینی HIS و MIS، با هوشمندی مرحله‌ای و نظارت انسانی.
+      </p>
+      <div class="hero-cta reveal" data-reveal="up" data-delay="240">
+        <a href="#vision" class="btn btn-primary magnetic"><span>مشاهده راهکار</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#roadmap" class="btn btn-ghost magnetic"><svg class="ic"><use href="#i-route"/></svg><span>نقشه راه اجرا</span></a>
+      </div>
+      <ul class="hero-trust reveal" data-reveal="up" data-delay="320">
+        <li><svg class="ic"><use href="#i-check"/></svg>بدون جایگزینی HIS / MIS</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>AI با نظارت انسان</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>تحویل مرحله‌ای و قابل سنجش</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual reveal" data-reveal="zoom" data-delay="200">
+      <div class="mock-wrap" id="mockWrap">
+        <div class="mock glass-strong" id="mock">
+          <div class="mock-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="mock-title">نمونه نمایشی · داشبورد مدیرعامل</span>
+            <span class="live"><i></i>داده فرضی</span>
+          </div>
+          <div class="mock-kpis">
+            <div class="mk"><span class="mk-l">نرخ اشغال تخت</span><b class="mk-v">۸۲٪</b><span class="mk-d up">▲ ۳٫۲٪</span></div>
+            <div class="mk"><span class="mk-l">میانگین مدت اقامت</span><b class="mk-v">۳٫۴<span> روز</span></b><span class="mk-d down">▼ ۰٫۲</span></div>
+            <div class="mk"><span class="mk-l">نرخ کسورات بیمه</span><b class="mk-v">۶٫۸٪</b><span class="mk-d down">▼ ۱٫۱٪</span></div>
+            <div class="mk"><span class="mk-l">پوشش شیفت</span><b class="mk-v">۹۴٪</b><span class="mk-d up">▲ ۲٪</span></div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-chart">
+              <div class="mc-head"><span>روند مراجعات روزانه</span><span class="mini-chip">۳۰ روز اخیر</span></div>
+              <svg class="spark" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+                  <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+                </defs>
+                <g class="grid-lines" stroke="rgba(255,255,255,.07)" stroke-width="1">
+                  <line x1="0" y1="30" x2="320" y2="30"/><line x1="0" y1="60" x2="320" y2="60"/><line x1="0" y1="90" x2="320" y2="90"/>
+                </g>
+                <path class="area" fill="url(#gArea)" d="M0 70 L25 62 L50 66 L75 50 L100 55 L125 40 L150 46 L175 32 L200 38 L225 26 L250 30 L275 18 L300 22 L320 16 L320 120 L0 120 Z"/>
+                <path class="line" fill="none" stroke="url(#gLine)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d="M0 70 L25 62 L50 66 L75 50 L100 55 L125 40 L150 46 L175 32 L200 38 L225 26 L250 30 L275 18 L300 22 L320 16"/>
+                <g class="pt" fill="#38bdf8"><circle cx="125" cy="40" r="3"/><circle cx="225" cy="26" r="3"/><circle cx="300" cy="22" r="3"/></g>
+              </svg>
+            </div>
+            <div class="mock-alerts">
+              <div class="mc-head"><span>هشدارهای نیازمند اقدام</span><span class="mini-chip rose">۳ مورد</span></div>
+              <ul class="alerts">
+                <li class="al rose"><i></i><div><b>۱۲ پرونده ناقص در ارسال بیمه</b><small>واحد بیمه · SLA: ۴۸ ساعت</small></div></li>
+                <li class="al gold"><i></i><div><b>۳ قلم دارو نزدیک انقضا</b><small>داروخانه بستری · ۱۴ روز</small></div></li>
+                <li class="al cyan"><i></i><div><b>کسری پوشش شیفت شب · ICU</b><small>منابع انسانی · ۲ پست</small></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="mock-depts">
+            <div class="mc-head"><span>اشغال تخت به تفکیک دپارتمان</span><span class="mini-chip">داده فرضی</span></div>
+            <div class="bars">
+              <div class="bar" style="--v:86%"><span>قلب</span><div class="track"><i></i></div><b>۸۶٪</b></div>
+              <div class="bar" style="--v:72%"><span>داخلی</span><div class="track"><i></i></div><b>۷۲٪</b></div>
+              <div class="bar" style="--v:64%"><span>جراحی</span><div class="track"><i></i></div><b>۶۴٪</b></div>
+              <div class="bar" style="--v:91%"><span>مراقبت ویژه</span><div class="track"><i></i></div><b>۹۱٪</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip fc-1 glass"><span class="fc-ic rose"><svg class="ic"><use href="#i-alert"/></svg></span><div><small>هشدار · بیمه</small><b>تأخیر ارسال اسناد · ۷ پرونده</b></div></div>
+        <div class="float-chip fc-2 glass"><span class="fc-ic cyan"><svg class="ic"><use href="#i-spark"/></svg></span><div><small>دستیار هوشمند</small><b>پیش‌بینی مراجعات هفته آینده: ۵٬۳۴۰</b></div></div>
+        <div class="float-chip fc-3 glass"><span class="fc-ic gold"><svg class="ic"><use href="#i-box"/></svg></span><div><small>زنجیره تأمین</small><b>۵ قلم به نقطه سفارش رسید</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- joint strip -->
+  <div class="container">
+    <div class="joint glass reveal" data-reveal="up" data-delay="300">
+      <div class="joint-side">
+        <img src="{{IMG_SEPEH_EMBLEM}}" alt="پژوهشکده سپه">
+        <div><b>پژوهشکده سپه</b><small>پژوهشگاه مواد و انرژی · مجری طرح</small></div>
+      </div>
+      <div class="joint-mid"><span></span><em>برای</em><span></span></div>
+      <div class="joint-side">
+        <img src="{{IMG_NOOR}}" alt="بیمارستان نور شهریار" class="joint-noor">
+        <div><b>بیمارستان نور شهریار</b><small>تخصصی و فوق‌تخصصی · کارفرما</small></div>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-hint" href="#stats" aria-label="ادامه"><span></span></a>
+</section>
+
+<!-- ======================= MARQUEE ======================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="mq"><svg class="ic"><use href="#i-db"/></svg>HIS</span><span class="mq"><svg class="ic"><use href="#i-db"/></svg>MIS</span><span class="mq"><svg class="ic"><use href="#i-users"/></svg>منابع انسانی</span><span class="mq"><svg class="ic"><use href="#i-clock"/></svg>حضور و غیاب</span><span class="mq"><svg class="ic"><use href="#i-cal"/></svg>نوبت‌دهی</span><span class="mq"><svg class="ic"><use href="#i-pill"/></svg>دارو و انبار</span><span class="mq"><svg class="ic"><use href="#i-camera"/></svg>دوربین‌های مداربسته</span><span class="mq"><svg class="ic"><use href="#i-coin"/></svg>مالی و بیمه</span><span class="mq"><svg class="ic"><use href="#i-doc"/></svg>مکاتبات و مصوبات</span><span class="mq"><svg class="ic"><use href="#i-flow"/></svg>فرایندها و کارتابل</span>
+    <span class="mq"><svg class="ic"><use href="#i-db"/></svg>HIS</span><span class="mq"><svg class="ic"><use href="#i-db"/></svg>MIS</span><span class="mq"><svg class="ic"><use href="#i-users"/></svg>منابع انسانی</span><span class="mq"><svg class="ic"><use href="#i-clock"/></svg>حضور و غیاب</span><span class="mq"><svg class="ic"><use href="#i-cal"/></svg>نوبت‌دهی</span><span class="mq"><svg class="ic"><use href="#i-pill"/></svg>دارو و انبار</span><span class="mq"><svg class="ic"><use href="#i-camera"/></svg>دوربین‌های مداربسته</span><span class="mq"><svg class="ic"><use href="#i-coin"/></svg>مالی و بیمه</span><span class="mq"><svg class="ic"><use href="#i-doc"/></svg>مکاتبات و مصوبات</span><span class="mq"><svg class="ic"><use href="#i-flow"/></svg>فرایندها و کارتابل</span>
+  </div>
+</div>
+
+<!-- ======================= 02 · SCALE / STATS ======================= -->
+<section class="sec" id="stats">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۲ | مبنای مسئله</span>
+      <h2>مقیاس عملیات، <span class="grad-cyan">ضرورت یک نگاه یکپارچه</span> را روشن می‌کند</h2>
+      <p>بیمارستان تخصصی و فوق‌تخصصی نور شهریار در ابعادی عمل می‌کند که گزارش‌گیری پراکنده، پاسخگوی تصمیم‌گیری به‌موقع نیست.</p>
+    </header>
+    <div class="stats reveal-group">
+      <div class="stat glass"><svg class="ic c-cyan"><use href="#i-bed"/></svg><b class="num" data-count="300">۰</b><span>تخت فعال <small>(تقریبی)</small></span></div>
+      <div class="stat glass"><svg class="ic c-gold"><use href="#i-building"/></svg><b class="num" data-count="35" data-suffix=" هزار">۰</b><span>مترمربع زیربنا</span></div>
+      <div class="stat glass"><svg class="ic c-green"><use href="#i-user-check"/></svg><b class="num" data-count="400" data-suffix="+">۰</b><span>پزشک همکار</span></div>
+      <div class="stat glass"><svg class="ic c-cyan"><use href="#i-users"/></svg><b class="num" data-count="1400" data-suffix="+">۰</b><span>پرسنل</span></div>
+      <div class="stat glass"><svg class="ic c-violet"><use href="#i-pulse"/></svg><b class="num" data-count="5000" data-suffix="+">۰</b><span>مراجع روزانه</span></div>
+      <div class="stat glass"><svg class="ic c-green"><use href="#i-grid"/></svg><b class="num" data-count="61">۰</b><span>دپارتمان پزشکی</span></div>
+      <div class="stat glass"><svg class="ic c-gold"><use href="#i-coin"/></svg><b class="num" data-count="70" data-suffix="٪+">۰</b><span>خدمات متکی به بیمه</span></div>
+      <div class="stat glass"><svg class="ic c-rose"><use href="#i-camera"/></svg><b class="num" data-count="300" data-suffix="+">۰</b><span>دوربین مداربسته</span></div>
+    </div>
+    <blockquote class="quote glass reveal" data-reveal="up">
+      <span class="quote-mark">”</span>
+      وقتی عملیات در چند سامانه و ده‌ها واحد جریان دارد، مسئله فقط «گزارش‌گیری» نیست؛ مسئله <b>اتصال داده</b>، <b>تعریف شاخص مشترک</b> و تبدیل آن به <b>اقدام به‌موقع</b> است.
+    </blockquote>
+  </div>
+</section>
+
+<!-- ======================= 01 · VISION ======================= -->
+<section class="sec" id="vision">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۱ | چشم‌انداز</span>
+      <h2>خلاصه مدیریتی: <span class="grad-gold">چه چیزی قرار است ساخته شود؟</span></h2>
+      <p>یک بستر واحد برای اتصال امن سامانه‌های موجود — بدون جایگزینی عجولانه HIS و MIS.</p>
+    </header>
+
+    <div class="vision-grid reveal-group">
+      <article class="glass card vision-card">
+        <div class="card-ic c-cyan"><svg class="ic"><use href="#i-hub"/></svg></div>
+        <h3>یک بستر واحد</h3>
+        <p>اتصال امن سامانه‌های موجود؛ در فاز نخست، HIS و MIS منبع ثبت عملیات باقی می‌مانند و داده‌ها به‌شکل ساخت‌یافته و قابل پایش به هم متصل می‌شوند.</p>
+        <div class="card-tags"><span>API</span><span>Secure Connectors</span><span>ETL / ELT</span></div>
+      </article>
+      <article class="glass card vision-card">
+        <div class="card-ic c-gold"><svg class="ic"><use href="#i-layers"/></svg></div>
+        <h3>سه تجربه متناسب</h3>
+        <p>داشبورد مدیرعامل، تحلیل مدیران حوزه و پرتال عملیاتی کارکنان — هر سه از یک لایه داده و شاخص مشترک تغذیه می‌شوند.</p>
+        <div class="card-tags"><span>Executive</span><span>Analytical</span><span>Operational</span></div>
+      </article>
+      <article class="glass card vision-card">
+        <div class="card-ic c-green"><svg class="ic"><use href="#i-brain"/></svg></div>
+        <h3>هوشمندی مرحله‌ای</h3>
+        <p>از قواعد و هشدارهای قابل توضیح شروع می‌کنیم و با رسیدن داده کافی، به پیش‌بینی و تشخیص ناهنجاری می‌رسیم — همیشه با نظارت انسان.</p>
+        <div class="card-tags"><span>Rules</span><span>Anomaly</span><span>Forecasting</span></div>
+      </article>
+    </div>
+
+    <div class="outcomes glass reveal" data-reveal="up">
+      <div class="outcomes-head">
+        <span class="eyebrow"><i></i>خروجی مورد انتظار</span>
+        <h3>آنچه مدیریت در پایان خواهد دید</h3>
+      </div>
+      <ul class="outcomes-list reveal-group">
+        <li><span class="ol-ic"><svg class="ic"><use href="#i-eye"/></svg></span><div><b>دید واحد و به‌روز</b><small>از عملکرد بیمارستان و وضعیت اقدام‌ها</small></div></li>
+        <li><span class="ol-ic"><svg class="ic"><use href="#i-bolt"/></svg></span><div><b>کاهش ورود تکراری اطلاعات</b><small>و کاهش تأخیر در شناسایی مسئله‌ها</small></div></li>
+        <li><span class="ol-ic"><svg class="ic"><use href="#i-chart"/></svg></span><div><b>شفافیت چرخه درآمد و بیمه</b><small>منابع انسانی، دارو و زنجیره تأمین</small></div></li>
+        <li><span class="ol-ic"><svg class="ic"><use href="#i-user-check"/></svg></span><div><b>تصمیم‌سازی مبتنی بر داده</b><small>تصمیم نهایی حساس با مسئول انسانی</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 03 · TRANSFORMATION (FLIP CARDS) ======================= -->
+<section class="sec" id="transform">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۳ | تحول عملیاتی</span>
+      <h2>از وضعیت موجود <span class="grad-cyan">به وضعیت هدف</span></h2>
+      <p>هر کارت یک نقطه از گذار را نشان می‌دهد. کلید را بزنید تا همه کارت‌ها برگردند.</p>
+    </header>
+
+    <div class="flip-toggle reveal" data-reveal="up">
+      <span class="ft-label" id="ftLabelNow">وضعیت موجود (مطابق RFP)</span>
+      <button class="switch" id="flipSwitch" role="switch" aria-checked="false" aria-label="تغییر وضعیت موجود به هدف"><span class="knob"></span></button>
+      <span class="ft-label" id="ftLabelTarget">وضعیت هدف پیشنهادی</span>
+    </div>
+
+    <div class="flip-grid reveal-group" id="flipGrid">
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front glass card"><span class="face-tag">موجود</span><svg class="ic c-rose"><use href="#i-db"/></svg><h4>داده در چند سامانه مستقل</h4><p>اطلاعات و سوابق عملیاتی در چندین سامانه نگهداری می‌شوند.</p></div>
+          <div class="face back glass card"><span class="face-tag">هدف</span><svg class="ic c-cyan"><use href="#i-hub"/></svg><h4>لایه یکپارچه‌سازی و کیفیت داده</h4><p>اتصال ساخت‌یافته، امن و قابل پایش با کنترل کامل‌بودن، یکتایی، اعتبار و تازگی.</p></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front glass card"><span class="face-tag">موجود</span><svg class="ic c-rose"><use href="#i-doc"/></svg><h4>گزارش‌گیری پراکنده</h4><p>HIS و MIS هسته ثبت‌اند؛ گزارش‌ها در واحدها جداگانه تهیه می‌شوند.</p></div>
+          <div class="face back glass card"><span class="face-tag">هدف</span><svg class="ic c-cyan"><use href="#i-target"/></svg><h4>مخزن تحلیلی و فرهنگ شاخص‌های مشترک</h4><p>یک تعریف برای هر شاخص: فرمول، منبع، مالک، تناوب و آستانه مصوب.</p></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front glass card"><span class="face-tag">موجود</span><svg class="ic c-rose"><use href="#i-users"/></svg><h4>سامانه‌های جداگانه پشتیبان</h4><p>منابع انسانی، حضور و غیاب، نوبت‌دهی درمانگاه‌ها و سایر فعالیت‌های پشتیبان.</p></div>
+          <div class="face back glass card"><span class="face-tag">هدف</span><svg class="ic c-cyan"><use href="#i-layers"/></svg><h4>داشبوردهای نقش‌محور و کارتابل اقدام</h4><p>هر نقش، سطح جزئیات، مجوز و اقدام مجاز خود را می‌بیند.</p></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front glass card"><span class="face-tag">موجود</span><svg class="ic c-rose"><use href="#i-camera"/></svg><h4>ابزارهای کنترلی و دوربین‌ها</h4><p>بیش از ۳۰۰ دوربین مداربسته و دیگر سازوکارهای کنترلی، بدون پیوند به شاخص‌های عملیاتی.</p></div>
+          <div class="face back glass card"><span class="face-tag">هدف</span><svg class="ic c-cyan"><use href="#i-bolt"/></svg><h4>هشدار، تحلیل روند و پیش‌بینی مرحله‌ای</h4><p>شناسایی به‌موقع مسئله‌ها؛ استفاده محدود و هدفمند از داده تصویری در چارچوب ضوابط بیمارستان.</p></div>
+        </div>
+      </div>
+      <div class="flip">
+        <div class="flip-inner">
+          <div class="face front glass card"><span class="face-tag">موجود</span><svg class="ic c-rose"><use href="#i-lock"/></svg><h4>نیاز به ارتباط امن</h4><p>الزام ارتباط ساخت‌یافته، امن و قابل پایش میان سامانه‌ها.</p></div>
+          <div class="face back glass card"><span class="face-tag">هدف</span><svg class="ic c-cyan"><use href="#i-shield"/></svg><h4>کنترل دسترسی، ردپای ممیزی و حاکمیت داده</h4><p>دسترسی حداقلی، ثبت رویداد و حفاظت از داده حساس از ابتدا.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 04 · PRINCIPLES ======================= -->
+<section class="sec" id="principles">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۴ | اصول معماری</span>
+      <h2>اصول <span class="grad-gold">طراحی راهکار</span></h2>
+      <p>شش اصلی که هر تصمیم فنی این طرح از آن پیروی می‌کند.</p>
+    </header>
+    <div class="principles reveal-group">
+      <article class="glass card p-card"><span class="p-num">۰۱</span><div class="card-ic c-cyan"><svg class="ic"><use href="#i-db"/></svg></div><h4>عدم جایگزینی سامانه‌های اصلی</h4><p>در فاز نخست، HIS و MIS منبع ثبت عملیات باقی می‌مانند.</p></article>
+      <article class="glass card p-card"><span class="p-num">۰۲</span><div class="card-ic c-green"><svg class="ic"><use href="#i-route"/></svg></div><h4>یکپارچگی تدریجی</h4><p>اتصال بر اساس اولویت، امکان فنی و کیفیت داده.</p></article>
+      <article class="glass card p-card"><span class="p-num">۰۳</span><div class="card-ic c-gold"><svg class="ic"><use href="#i-target"/></svg></div><h4>یک تعریف برای هر شاخص</h4><p>فرمول، منبع، مالک، تناوب و آستانه مصوب.</p></article>
+      <article class="glass card p-card"><span class="p-num">۰۴</span><div class="card-ic c-violet"><svg class="ic"><use href="#i-shield"/></svg></div><h4>امنیت از ابتدا</h4><p>دسترسی حداقلی، ثبت رویداد و حفاظت داده حساس.</p></article>
+      <article class="glass card p-card"><span class="p-num">۰۵</span><div class="card-ic c-cyan"><svg class="ic"><use href="#i-brain"/></svg></div><h4>AI با نظارت انسان</h4><p>پیشنهاد و هشدار؛ نه تصمیم خودکار حساس.</p></article>
+      <article class="glass card p-card"><span class="p-num">۰۶</span><div class="card-ic c-green"><svg class="ic"><use href="#i-layers"/></svg></div><h4>قابل توسعه بودن</h4><p>افزودن دپارتمان‌ها، انرژی و تجهیزات در مراحل بعد.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 05 · THREE EXPERIENCES (TABS) ======================= -->
+<section class="sec" id="experiences">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۵ | سطوح استفاده</span>
+      <h2>یک پلتفرم، <span class="grad-cyan">سه تجربه کاربری</span></h2>
+      <p>تفاوت داشبوردها در سطح جزئیات، مجوز و اقدام مجاز هر نقش است؛ نه در منبع داده. نمودارها و اعداد زیر صرفاً نمونه نمایشی‌اند.</p>
+    </header>
+
+    <div class="tabs reveal" data-reveal="up">
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="t1"><svg class="ic"><use href="#i-chart"/></svg><span>داشبورد مدیریتی</span><small>مدیرعامل و مدیران ارشد</small></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="t2"><svg class="ic"><use href="#i-pulse"/></svg><span>داشبورد تحلیلی</span><small>مدیران حوزه و رؤسای واحدها</small></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="t3"><svg class="ic"><use href="#i-flow"/></svg><span>پرتال عملیاتی</span><small>کارکنان و پزشکان مجاز</small></button>
+      </div>
+
+      <div class="tab-panels">
+        <div class="tab-panel active" id="t1">
+          <div class="tp-copy glass card">
+            <span class="tp-q">پاسخ به پرسش:</span>
+            <h3>«چه اتفاقی افتاده و کجا باید تصمیم بگیریم؟»</h3>
+            <ul class="ticks">
+              <li>نمای کلی بیمارستان در یک نگاه</li>
+              <li>KPIهای استراتژیک با روند و مقایسه دوره</li>
+              <li>هشدارهای مهم با مسئول پیگیری</li>
+              <li>وضعیت واحدها و دپارتمان‌ها</li>
+            </ul>
+            <div class="card-tags"><span>KPI</span><span>Alerts</span><span>Overview</span></div>
+          </div>
+          <div class="tp-visual">
+            <div class="mini-mock glass">
+              <div class="mm-head"><span>نمای کلی</span><span class="mini-chip">امروز</span></div>
+              <div class="mm-kpis"><div><small>اشغال تخت</small><b>۸۲٪</b></div><div><small>درآمد وصول‌شده</small><b>۹۱٪</b></div><div><small>مطالبات معوق</small><b>۴٫۲B</b></div></div>
+              <svg class="spark" viewBox="0 0 320 110" preserveAspectRatio="none"><path fill="url(#gArea)" d="M0 80 L40 72 L80 76 L120 58 L160 64 L200 44 L240 50 L280 30 L320 24 L320 110 L0 110Z"/><path fill="none" stroke="url(#gLine)" stroke-width="2.5" stroke-linejoin="round" d="M0 80 L40 72 L80 76 L120 58 L160 64 L200 44 L240 50 L280 30 L320 24"/></svg>
+              <ul class="alerts"><li class="al rose"><i></i><div><b>عبور از SLA ارسال اسناد</b><small>بیمه · ۷ پرونده</small></div></li><li class="al gold"><i></i><div><b>رشد کسورات در ۲ دپارتمان</b><small>قلب · رادیوتراپی</small></div></li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="t2">
+          <div class="tp-copy glass card">
+            <span class="tp-q">پاسخ به پرسش:</span>
+            <h3>«چرا این اتفاق افتاده و چه چیزی باید تغییر کند؟»</h3>
+            <ul class="ticks">
+              <li>روندها و مقایسه بین واحدها و دوره‌ها</li>
+              <li>ریشه‌یابی با تفکیک بیمه، خدمت و دپارتمان</li>
+              <li>Drill-down از شاخص تا رکورد منبع</li>
+              <li>فیلترهای حوزه‌ای و ذخیره نماهای تحلیلی</li>
+            </ul>
+            <div class="card-tags"><span>Trend</span><span>Compare</span><span>Drill-down</span></div>
+          </div>
+          <div class="tp-visual">
+            <div class="mini-mock glass">
+              <div class="mm-head"><span>نرخ کسورات به تفکیک دپارتمان</span><span class="mini-chip">سه‌ماهه</span></div>
+              <div class="hbars">
+                <div class="hbar"><span>قلب</span><div class="track"><i style="--v:78%"></i></div><b>۱۸٪</b></div>
+                <div class="hbar"><span>رادیوتراپی</span><div class="track"><i style="--v:62%"></i></div><b>۱۲٪</b></div>
+                <div class="hbar"><span>چشم</span><div class="track"><i style="--v:40%"></i></div><b>۷٪</b></div>
+                <div class="hbar"><span>ارتوپدی</span><div class="track"><i style="--v:26%"></i></div><b>۴٪</b></div>
+                <div class="hbar"><span>تصویربرداری</span><div class="track"><i style="--v:14%"></i></div><b>۲٪</b></div>
+              </div>
+              <div class="mm-foot"><span class="dot-c"></span>مقایسه با دوره قبل: <b>▲ ۹٪</b> میانگین رشد کسورات</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="t3">
+          <div class="tp-copy glass card">
+            <span class="tp-q">پاسخ به پرسش:</span>
+            <h3>«من چه کاری باید انجام بدهم؟»</h3>
+            <ul class="ticks">
+              <li>کارتابل شخصی و وظایف با اولویت و مهلت</li>
+              <li>ارجاع، مکاتبات و پیگیری مصوبات</li>
+              <li>داشبورد شخصی عملکرد</li>
+              <li>دسترسی فقط به داده مجاز هر نقش</li>
+            </ul>
+            <div class="card-tags"><span>Worklist</span><span>Tasks</span><span>Letters</span></div>
+          </div>
+          <div class="tp-visual">
+            <div class="mini-mock glass">
+              <div class="mm-head"><span>کارتابل من</span><span class="mini-chip rose">۵ مورد معوق</span></div>
+              <ul class="tasks">
+                <li><span class="tk"></span><div><b>بررسی پرونده ناقص · بیمه سلامت</b><small>مهلت: امروز ۱۴:۰۰</small></div><em class="pr high">فوری</em></li>
+                <li><span class="tk"></span><div><b>تأیید درخواست خرید · قلم ۱۲۴</b><small>مهلت: فردا</small></div><em class="pr mid">متوسط</em></li>
+                <li><span class="tk done"></span><div><b>ثبت حضور شیفت شب · ICU</b><small>انجام‌شده</small></div><em class="pr low">done</em></li>
+                <li><span class="tk"></span><div><b>پاسخ به مکاتبه اداری ۴۰۲</b><small>مهلت: ۲ روز</small></div><em class="pr mid">متوسط</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 06 · ARCHITECTURE ======================= -->
+<section class="sec" id="architecture">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۶ | معماری سامانه</span>
+      <h2>معماری <span class="grad-gold">لایه‌ای</span> پیشنهادی</h2>
+      <p>داده از سامانه‌های مبدأ بالا می‌آید، معنا پیدا می‌کند و در نهایت به اقدام تبدیل می‌شود.</p>
+    </header>
+
+    <div class="arch reveal" data-reveal="up">
+      <div class="arch-rail rail-r" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="arch-rail rail-l" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="arch-layers">
+        <div class="layer glass" data-layer="6"><div class="layer-head"><span class="ln">۰۱</span><div><h4>لایه تجربه</h4><small>Experience</small></div></div><div class="layer-chips"><span class="ch c-cyan">Executive</span><span class="ch c-cyan">Analytical</span><span class="ch c-cyan">Operational Portal</span></div></div>
+        <div class="layer-flow" aria-hidden="true"><span></span></div>
+        <div class="layer glass" data-layer="5"><div class="layer-head"><span class="ln">۰۲</span><div><h4>خدمات و فرایندها</h4><small>Services</small></div></div><div class="layer-chips"><span class="ch c-green">کارتابل</span><span class="ch c-green">گردش‌کار</span><span class="ch c-green">اعلان</span><span class="ch c-green">گزارش</span><span class="ch c-green">مدیریت وظایف</span></div></div>
+        <div class="layer-flow" aria-hidden="true"><span></span></div>
+        <div class="layer glass" data-layer="4"><div class="layer-head"><span class="ln">۰۳</span><div><h4>هوشمندی و تحلیل</h4><small>Intelligence</small></div></div><div class="layer-chips"><span class="ch c-gold">KPI Engine</span><span class="ch c-gold">Rules</span><span class="ch c-gold">Anomaly Detection</span><span class="ch c-gold">Forecasting</span><span class="ch c-gold">AI Assistant</span></div></div>
+        <div class="layer-flow" aria-hidden="true"><span></span></div>
+        <div class="layer glass clickable" data-layer="3" data-detail="arch-3" tabindex="0" role="button" aria-label="جزئیات داده و معنا"><div class="layer-head"><span class="ln">۰۴</span><div><h4>داده و معنا</h4><small>Data</small></div><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></div><div class="layer-chips"><span class="ch c-violet">Operational Staging</span><span class="ch c-violet">Data Warehouse</span><span class="ch c-violet">MDM / Reference</span><span class="ch c-violet">Data Quality</span></div></div>
+        <div class="layer-flow" aria-hidden="true"><span></span></div>
+        <div class="layer glass" data-layer="2"><div class="layer-head"><span class="ln">۰۵</span><div><h4>یکپارچه‌سازی</h4><small>Integration</small></div></div><div class="layer-chips"><span class="ch c-cyan">API</span><span class="ch c-cyan">Secure Connectors</span><span class="ch c-cyan">ETL / ELT</span><span class="ch c-cyan">Event &amp; Batch</span></div></div>
+        <div class="layer-flow" aria-hidden="true"><span></span></div>
+        <div class="layer glass" data-layer="1"><div class="layer-head"><span class="ln">۰۶</span><div><h4>سامانه‌های مبدأ</h4><small>Source Systems</small></div></div><div class="layer-chips"><span class="ch c-rose">HIS</span><span class="ch c-rose">MIS</span><span class="ch c-rose">HR</span><span class="ch c-rose">حضور و غیاب</span><span class="ch c-rose">نوبت‌دهی</span><span class="ch c-rose">دارو و انبار</span><span class="ch c-rose">سایر سامانه‌ها</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 07 · DATA PIPELINE ======================= -->
+<section class="sec" id="pipeline">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۷ | الگوریتم داده</span>
+      <h2>یکپارچه‌سازی داده؛ از سامانه مبدأ تا <span class="grad-cyan">شاخص قابل اعتماد</span></h2>
+    </header>
+    <div class="pipeline reveal" data-reveal="up">
+      <div class="pipe-track" aria-hidden="true"><span class="pipe-dot"></span></div>
+      <ol class="pipe-steps">
+        <li class="glass step clickable" data-detail="pipe-1" tabindex="0" role="button" aria-label="جزئیات گام شناسایی"><span class="step-n">۱</span><div class="card-ic c-cyan"><svg class="ic"><use href="#i-eye"/></svg></div><h4>شناسایی</h4><p>فهرست سامانه، مالک داده، موجودیت‌ها و روش اتصال</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+        <li class="glass step clickable" data-detail="pipe-2" tabindex="0" role="button" aria-label="جزئیات گام استخراج"><span class="step-n">۲</span><div class="card-ic c-cyan"><svg class="ic"><use href="#i-download"/></svg></div><h4>استخراج</h4><p>API، فایل امن یا تبادل زمان‌بندی‌شده؛ متناسب با قابلیت مبدأ</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+        <li class="glass step clickable" data-detail="pipe-3" tabindex="0" role="button" aria-label="جزئیات گام استانداردسازی"><span class="step-n">۳</span><div class="card-ic c-green"><svg class="ic"><use href="#i-code"/></svg></div><h4>استانداردسازی</h4><p>یکسان‌سازی کدها، تاریخ، واحدها و شناسه‌ها</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+        <li class="glass step clickable" data-detail="pipe-4" tabindex="0" role="button" aria-label="جزئیات گام کنترل کیفیت"><span class="step-n">۴</span><div class="card-ic c-gold"><svg class="ic"><use href="#i-shield"/></svg></div><h4>کنترل کیفیت</h4><p>کامل‌بودن، یکتایی، اعتبار، سازگاری و تازگی</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+        <li class="glass step clickable" data-detail="pipe-5" tabindex="0" role="button" aria-label="جزئیات گام تطبیق و ذخیره"><span class="step-n">۵</span><div class="card-ic c-violet"><svg class="ic"><use href="#i-db"/></svg></div><h4>تطبیق و ذخیره</h4><p>نگاشت به مدل مشترک، ثبت و تاریخچه تغییرات</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+        <li class="glass step clickable" data-detail="pipe-6" tabindex="0" role="button" aria-label="جزئیات گام محاسبه و انتشار"><span class="step-n">۶</span><div class="card-ic c-cyan"><svg class="ic"><use href="#i-chart"/></svg></div><h4>محاسبه و انتشار</h4><p>محاسبه KPI و ارائه به داشبورد و هشدار</p><span class="detail-hint"><svg class="ic"><use href="#i-arrow"/></svg>جزئیات</span></li>
+      </ol>
+    </div>
+    <div class="callout glass reveal" data-reveal="up">
+      <svg class="ic c-gold"><use href="#i-key"/></svg>
+      <div><b>کنترل کلیدی:</b> هر عدد باید قابل ردیابی تا منبع، زمان استخراج، قاعده تبدیل و نسخه تعریف شاخص باشد.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 08 · KPI PASSPORT ======================= -->
+<section class="sec" id="kpi">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۸ | منطق KPI</span>
+      <h2>موتور شاخص‌ها؛ <span class="grad-gold">تعریف واحد، محاسبه تکرارپذیر</span></h2>
+      <p>برای هر KPI یک شناسنامه رسمی تعریف می‌شود. نمونه‌ها را انتخاب کنید.</p>
+    </header>
+
+    <div class="kpi-wrap reveal" data-reveal="up">
+      <div class="kpi-chips" id="kpiChips" role="tablist"></div>
+      <div class="passport glass" id="passport">
+        <div class="passport-head">
+          <div class="passport-ic c-gold"><svg class="ic"><use href="#i-doc"/></svg></div>
+          <div><small>شناسنامه شاخص</small><h3 id="kpName">نرخ اشغال تخت</h3></div>
+          <span class="mini-chip" id="kpFreq">روزانه</span>
+        </div>
+        <div class="passport-grid">
+          <div class="pf"><span>هدف</span><b id="kpGoal">سنجش بهره‌برداری از ظرفیت بستری</b></div>
+          <div class="pf"><span>فرمول</span><b id="kpFormula" class="formula">تخت‌روز اشغال‌شده ÷ تخت‌روز قابل استفاده × ۱۰۰</b></div>
+          <div class="pf"><span>منبع داده</span><b id="kpSource">HIS / مدیریت تخت</b></div>
+          <div class="pf"><span>تناوب</span><b id="kpFreq2">روزانه</b></div>
+          <div class="pf"><span>مالک شاخص</span><b id="kpOwner">مدیر حوزه یا واحد مسئول</b></div>
+          <div class="pf"><span>آستانه و اقدام</span><b id="kpAction">حد هشدار و مسئول پیگیری</b></div>
+        </div>
+        <div class="passport-foot"><svg class="ic"><use href="#i-alert"/></svg>هیچ KPI بدون توافق بر تعریف و کیفیت منبع، مبنای ارزیابی قطعی قرار نمی‌گیرد. فرمول‌ها نمونه اولیه‌اند و در فاز شناخت نهایی می‌شوند.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 09 · DOMAINS ======================= -->
+<section class="sec" id="domains">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۰۹ | دامنه عملکرد</span>
+      <h2>شش حوزه اولویت‌دار و <span class="grad-cyan">شاخص‌های قابل پایش</span></h2>
+      <p>مطابق اولویت‌های RFP؛ هر حوزه با شاخص‌هایی که در فاز شناخت با مدیران بیمارستان نهایی می‌شود.</p>
+    </header>
+    <div class="domains reveal-group">
+      <article class="glass card domain"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-users"/></svg></div><h4>منابع انسانی</h4><p>پایش نیروی انسانی با تفکیک کارکنان و پزشکان</p><ul class="tags"><li>حضور و غیاب</li><li>پوشش شیفت</li><li>اضافه‌کاری</li><li>کمبود نیرو</li><li>توزیع نیرو</li></ul></article>
+      <article class="glass card domain"><div class="card-ic c-gold"><svg class="ic"><use href="#i-flow"/></svg></div><h4>پایش مدیریتی و کارتابل</h4><p>پایش وظایف مسئولان به تفکیک مسئولیت و حوزه</p><ul class="tags"><li>زمان پاسخ</li><li>موارد معوق</li><li>حجم کار</li><li>گردش ارجاع</li><li>پیشرفت مصوبات</li></ul></article>
+      <article class="glass card domain"><div class="card-ic c-green"><svg class="ic"><use href="#i-coin"/></svg></div><h4>بیمه و چرخه درآمد</h4><p>از پذیرش تا وصول؛ شناسایی زودهنگام خطاها و تأخیرها</p><ul class="tags"><li>پرونده ناقص</li><li>زمان ارسال</li><li>کسورات</li><li>مطالبات</li><li>زمان وصول</li></ul></article>
+      <article class="glass card domain"><div class="card-ic c-violet"><svg class="ic"><use href="#i-pill"/></svg></div><h4>دارو و زنجیره تأمین</h4><p>داروخانه‌های سرپایی و بستری و زنجیره تأمین تجهیزات</p><ul class="tags"><li>موجودی</li><li>مصرف</li><li>نقطه سفارش</li><li>نزدیک انقضا</li><li>زمان تأمین</li></ul></article>
+      <article class="glass card domain"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-doc"/></svg></div><h4>فرایندها و مکاتبات</h4><p>کاهش گردش کاغذ و الکترونیکی‌سازی تدریجی</p><ul class="tags"><li>زمان هر مرحله</li><li>توقف</li><li>تکمیل به‌موقع</li><li>وظایف باز</li><li>معوق</li></ul></article>
+      <article class="glass card domain"><div class="card-ic c-gold"><svg class="ic"><use href="#i-chart"/></svg></div><h4>داشبوردهای مدیریتی</h4><p>از نمای کلی بیمارستان تا تحلیل تفصیلی دپارتمان‌ها</p><ul class="tags"><li>KPIهای استراتژیک</li><li>مقایسه واحدها</li><li>Drill-down</li><li>سطح دسترسی نقش</li></ul></article>
+    </div>
+    <div class="next-steps glass reveal" data-reveal="up">
+      <div class="ns-head"><svg class="ic c-green"><use href="#i-layers"/></svg><div><b>توسعه در مراحل بعدی</b><small>پس از ایجاد زیرساخت یکپارچه و اجرای اولویت‌های نخست</small></div></div>
+      <div class="ns-items">
+        <span>ثبت و پایش خدمات ۶۱ دپارتمان</span><span>نگهداری و تعمیرات تأسیسات و ساختمان</span><span>نگهداری تجهیزات پزشکی</span><span>مدیریت مصرف انرژی و الگوهای غیرعادی</span><span>داده تصویری محدود و هدفمند</span><span>پیش‌بینی روندهای عملیاتی</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 10 · INSURANCE PROCESS ======================= -->
+<section class="sec" id="process">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۰ | نمونه فرایند</span>
+      <h2>الگوریتم عملیاتی: <span class="grad-gold">پایش چرخه بیمه و درآمد</span></h2>
+    </header>
+    <div class="process reveal" data-reveal="up">
+      <div class="proc-track" aria-hidden="true"><i id="procFill"></i></div>
+      <ol class="proc-steps">
+        <li><span class="pn">۱</span><h4>پذیرش بیمار</h4><p>نوع خدمت، بیمه</p></li>
+        <li><span class="pn">۲</span><h4>ثبت خدمت</h4><p>کد خدمت، مستندات، تعرفه</p></li>
+        <li><span class="pn">۳</span><h4>کنترل پرونده</h4><p>کامل‌بودن و سازگاری</p></li>
+        <li><span class="pn">۴</span><h4>ارسال به بیمه</h4><p>تاریخ ارسال و وضعیت</p></li>
+        <li><span class="pn">۵</span><h4>کسورات</h4><p>علت، مبلغ و واحد مرتبط</p></li>
+        <li><span class="pn">۶</span><h4>وصول</h4><p>مبلغ، زمان و مانده</p></li>
+      </ol>
+    </div>
+    <div class="rules reveal-group">
+      <div class="glass rule"><svg class="ic c-cyan"><use href="#i-check"/></svg><div><b>قواعد اعتبارسنجی پرونده</b><p>کشف مغایرت‌های قابل تعریف با واحد بیمه</p></div></div>
+      <div class="glass rule"><svg class="ic c-rose"><use href="#i-clock"/></svg><div><b>هشدار تأخیر</b><p>در ثبت، ارسال یا پیگیری پرونده و عبور از SLA مصوب</p></div></div>
+      <div class="glass rule"><svg class="ic c-gold"><use href="#i-chart"/></svg><div><b>تحلیل علل کسورات</b><p>بر اساس بیمه، خدمت، دپارتمان و نوع خطا</p></div></div>
+      <div class="glass rule"><svg class="ic c-green"><use href="#i-bolt"/></svg><div><b>پیش‌بینی جریان وصول</b><p>فقط پس از ایجاد تاریخچه کافی و اعتبارسنجی مدل</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 11 · TWO USE CASES ======================= -->
+<section class="sec" id="usecases">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۱ | دو کاربرد اولویت‌دار</span>
+      <h2>نمونه الگوریتم‌ها: <span class="grad-cyan">منابع انسانی</span> و <span class="grad-cyan">زنجیره تأمین</span></h2>
+    </header>
+    <div class="usecases reveal-group">
+      <article class="glass uc">
+        <div class="uc-head"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-users"/></svg></div><div><small>کاربرد اول</small><h3>منابع انسانی و پوشش شیفت</h3></div></div>
+        <div class="uc-inputs"><span class="lbl">ورودی‌ها</span><div class="card-tags"><span>برنامه شیفت</span><span>حضور و غیاب</span><span>ساختار واحدها</span><span>نقش‌ها</span><span>حجم خدمت</span></div></div>
+        <div class="uc-phase"><span class="ph-tag now">مرحله اول</span><ul class="ticks sm"><li>تطبیق برنامه با حضور ثبت‌شده</li><li>محاسبه کسری/مازاد پوشش نسبت به نیاز مصوب</li><li>شناسایی اضافه‌کاری و الگوهای تکرارشونده</li><li>هشدار به مدیر مجاز برای بررسی</li></ul></div>
+        <div class="uc-phase"><span class="ph-tag next">مرحله بعد</span><ul class="ticks sm"><li>پیش‌بینی نیاز نیرو بر اساس الگوی تقاضا، با کنترل عوامل زمینه‌ای</li></ul></div>
+      </article>
+      <article class="glass uc">
+        <div class="uc-head"><div class="card-ic c-violet"><svg class="ic"><use href="#i-pill"/></svg></div><div><small>کاربرد دوم</small><h3>داروخانه و زنجیره تأمین</h3></div></div>
+        <div class="uc-inputs"><span class="lbl">ورودی‌ها</span><div class="card-tags"><span>موجودی</span><span>گردش ورود/خروج</span><span>مصرف</span><span>سفارش</span><span>تاریخ انقضا</span><span>زمان تأمین</span></div></div>
+        <div class="uc-phase"><span class="ph-tag now">مرحله اول</span><ul class="ticks sm"><li>کنترل موجودی و نقطه سفارش مصوب</li><li>شناسایی اقلام کم‌موجود یا نزدیک انقضا</li><li>مقایسه مصرف با روند تاریخی و حدود مجاز</li><li>هشدار برای بازبینی و اقدام مسئول انبار/داروخانه</li></ul></div>
+        <div class="uc-phase"><span class="ph-tag next">مرحله بعد</span><ul class="ticks sm"><li>پیش‌بینی تقاضا و پیشنهاد سفارش؛ تصمیم خرید با تأیید مسئول</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 12 · AI LEVELS ======================= -->
+<section class="sec" id="ai">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۲ | الگوریتم‌های AI</span>
+      <h2>هوش مصنوعی <span class="grad-gold">دقیقاً کجا</span> وارد می‌شود؟</h2>
+      <p>پنج سطح، از شفاف‌ترین تا پیشرفته‌ترین. هر سطح فقط وقتی فعال می‌شود که داده و اعتماد کافی وجود داشته باشد.</p>
+    </header>
+    <div class="ladder reveal" data-reveal="up">
+      <div class="ladder-steps" id="ladder">
+        <button class="lst glass active" data-l="1" style="--h:42%"><span class="lst-n">سطح ۱</span><b>قواعد قطعی</b></button>
+        <button class="lst glass" data-l="2" style="--h:56%"><span class="lst-n">سطح ۲</span><b>تحلیل توصیفی</b></button>
+        <button class="lst glass" data-l="3" style="--h:70%"><span class="lst-n">سطح ۳</span><b>تشخیص ناهنجاری</b></button>
+        <button class="lst glass" data-l="4" style="--h:85%"><span class="lst-n">سطح ۴</span><b>پیش‌بینی</b></button>
+        <button class="lst glass" data-l="5" style="--h:100%"><span class="lst-n">سطح ۵</span><b>دستیار هوشمند</b></button>
+      </div>
+      <div class="ladder-detail glass" id="ladderDetail" aria-live="polite">
+        <span class="ld-n" id="ldN">سطح ۱ | قواعد قطعی</span>
+        <h3 id="ldT">قواعد قطعی</h3>
+        <p id="ldD">قواعد کسب‌وکار، آستانه‌ها، SLA و کنترل‌های اعتبارسنجی؛ شفاف و قابل ممیزی.</p>
+        <div class="ld-meter"><i id="ldM" style="width:20%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 13 · MODELING CYCLE ======================= -->
+<section class="sec" id="modeling">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۳ | چرخه مدل‌سازی</span>
+      <h2>منطق مدل‌های <span class="grad-cyan">پیش‌بینی و تشخیص ناهنجاری</span></h2>
+    </header>
+    <div class="model-lab glass" aria-label="چرخه تعاملی مدل‌سازی">
+      <div class="lab-top"><div><span class="lab-eyebrow"><i></i>MODEL INTELLIGENCE LAB</span><h3>از داده معتبر تا تصمیم قابل اعتماد</h3><p>یک چرخه تکرارشونده، قابل ارزیابی و تحت نظارت انسان</p></div><div class="lab-tag"><span></span> نمای مفهومی · داده فرضی</div></div>
+      <div class="lab-body">
+        <div class="lab-orbit" aria-hidden="true">
+          <div class="lab-grid"></div><div class="orbit-halo"></div>
+          <svg class="lab-svg" viewBox="0 0 500 500" fill="none">
+            <defs><linearGradient id="labGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79e8ee"/><stop offset=".48" stop-color="#379df1"/><stop offset="1" stop-color="#ddc27a"/></linearGradient><radialGradient id="labGlow"><stop stop-color="#54d4e8" stop-opacity=".4"/><stop offset="1" stop-color="#54d4e8" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="250" cy="250" r="213" fill="url(#labGlow)" opacity=".35"/><circle cx="250" cy="250" r="204" stroke="#7adce6" stroke-opacity=".13" stroke-dasharray="2 10"/>
+            <circle cx="250" cy="250" r="175" stroke="#9bdde9" stroke-opacity=".12"/><circle class="orbit-turn" cx="250" cy="250" r="175" stroke="url(#labGrad)" stroke-width="2" stroke-dasharray="75 1025" stroke-linecap="round"/>
+            <circle cx="250" cy="250" r="144" stroke="#8adbe9" stroke-opacity=".16" stroke-dasharray="4 9"/><circle class="orbit-reverse" cx="250" cy="250" r="125" stroke="#e6c885" stroke-opacity=".48" stroke-width="1.5" stroke-dasharray="4 38"/>
+            <g stroke="#71d6e9" stroke-opacity=".32" stroke-width="1"><path d="M250 75V146M416 196l-68 22M352 392l-42-59M148 392l42-59M84 196l68 22"/></g>
+            <g class="orbit-nodes" fill="#b3f9f3"><circle cx="250" cy="75" r="5"/><circle cx="416" cy="196" r="5"/><circle cx="352" cy="392" r="5"/><circle cx="148" cy="392" r="5"/><circle cx="84" cy="196" r="5"/></g>
+            <g fill="#6dd9f1" opacity=".65"><circle cx="77" cy="113" r="2"/><circle cx="421" cy="355" r="2"/><circle cx="414" cy="91" r="3"/><circle cx="103" cy="342" r="3"/><circle cx="250" cy="461" r="2"/></g>
+          </svg>
+          <div class="lab-core"><div class="lab-core-icon"><svg class="ic"><use href="#i-brain"/></svg></div><span>INTELLIGENCE</span><b>چرخه مدل‌سازی</b><small>پایش · یادگیری · ارزیابی</small></div>
+          <span class="orbit-caption oc-top">DATA / 01</span><span class="orbit-caption oc-right">MODEL / 03</span><span class="orbit-caption oc-bottom">MONITOR / 05</span>
+        </div>
+        <div class="lab-insight"><div class="insight-head"><div><span class="lab-eyebrow">THE ANALYTICAL FLOW</span><h4>هوشمندی، قدم‌به‌قدم</h4></div><svg class="ic"><use href="#i-spark"/></svg></div>
+          <p>هر مدل از داده معتبر شروع می‌شود، با آزمون زمانی اعتبار می‌گیرد و پس از استقرار محدود به‌طور پیوسته پایش می‌شود.</p>
+          <div class="lab-signal"><div class="signal-head"><span>نمای مفهومی سیگنال</span><span>ANALYSIS / LIVE MOTION</span></div><svg viewBox="0 0 420 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sigArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#48d6df" stop-opacity=".27"/><stop offset="1" stop-color="#48d6df" stop-opacity="0"/></linearGradient></defs><path d="M0 90 L42 73 L76 79 L110 52 L145 60 L178 40 L212 57 L250 29 L285 39 L318 19 L354 29 L385 11 L420 20 L420 110 L0 110Z" fill="url(#sigArea)"/><path class="signal-line" d="M0 90 L42 73 L76 79 L110 52 L145 60 L178 40 L212 57 L250 29 L285 39 L318 19 L354 29 L385 11 L420 20" stroke="#72e9e5" stroke-width="2.4" fill="none"/><circle cx="318" cy="19" r="5" fill="#eccb80"/></svg><div class="signal-foot"><span>توصیف</span><span>تشخیص</span><span>پیش‌بینی</span><span>پایش</span></div></div>
+          <div class="lab-principle"><svg class="ic"><use href="#i-shield"/></svg><span><b>انسان در حلقه تصمیم</b><small>هیچ خروجی حساس، بدون بررسی مسئول مجاز مبنای تصمیم قرار نمی‌گیرد.</small></span></div>
+        </div>
+      </div>
+      <div class="lab-stage-title"><div><span class="lab-eyebrow">FIVE CONNECTED STAGES</span><h4>مسیر مدل‌سازی</h4></div><small>برای بررسی فعالیت‌های هر مرحله انتخاب کنید ↙</small></div>
+      <ol class="cycle-nodes lab-stages">
+        <li class="glass"><span>۰۱</span><div><b>داده تاریخی</b><small>داده باکیفیت و برچسب / تقویم</small></div></li>
+        <li class="glass"><span>۰۲</span><div><b>ساخت ویژگی</b><small>روز هفته، فصل، حجم، واحد، روند</small></div></li>
+        <li class="glass"><span>۰۳</span><div><b>آموزش و آزمون</b><small>تقسیم زمانی؛ جلوگیری از نشت داده</small></div></li>
+        <li class="glass"><span>۰۴</span><div><b>ارزیابی</b><small>خطا، دقت هشدار، نرخ هشدار کاذب</small></div></li>
+        <li class="glass"><span>۰۵</span><div><b>استقرار محدود</b><small>پایلوت، پایش افت عملکرد، بازآموزی</small></div></li>
+      </ol>
+      <div class="cycle-notes lab-notes">
+        <div class="glass note"><div class="card-ic c-rose"><svg class="ic"><use href="#i-alert"/></svg></div><div><b>تشخیص ناهنجاری</b><p>جهش غیرعادی مصرف، هشدار برای بررسی ایجاد می‌کند؛ نه سفارش خودکار.</p></div></div>
+        <div class="glass note"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-chart"/></svg></div><div><b>پیش‌بینی</b><p>پیش‌بینی تقاضا و مراجعات فقط با تاریخچه کافی و آزمون خارج از نمونه.</p></div></div>
+        <div class="glass note"><div class="card-ic c-gold"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>مدل کم‌اطمینان</b><p>بازگشت به شاخص توصیفی یا هشدار قاعده‌محور، بدون نتیجه‌گیری قطعی.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 14 · AI ASSISTANT ======================= -->
+<section class="sec" id="assistant">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۴ | تجربه AI</span>
+      <h2>دستیار هوشمند مدیریتی؛ <span class="grad-gold">پاسخ‌گو اما کنترل‌شده</span></h2>
+    </header>
+    <div class="assistant reveal" data-reveal="up">
+      <div class="chat glass" id="chat">
+        <div class="chat-head"><span class="ai-avatar"><svg class="ic"><use href="#i-spark"/></svg></span><div><b>دستیار هوشمند</b><small>نمونه نمایشی با داده فرضی؛ بدون اتصال زنده</small></div><button class="btn btn-ghost btn-xs" id="chatReplay"><svg class="ic"><use href="#i-refresh"/></svg><span>پخش دوباره</span></button></div>
+        <div class="chat-body">
+          <div class="msg user" data-chat="1"><div class="bubble">کدام دپارتمان‌ها بیشترین رشد کسورات بیمه را داشته‌اند؟</div></div>
+          <div class="msg ai" data-chat="2"><div class="typing"><i></i><i></i><i></i></div></div>
+          <div class="msg ai" data-chat="3">
+            <div class="bubble answer">
+              <div class="ans-meta"><span class="mini-chip">بازه: سه‌ماهه دوم</span><span class="mini-chip">سرپایی + بستری</span><span class="mini-chip">منبع: HIS + بیمه</span></div>
+              <b class="ans-t">رشد کسورات به تفکیک دپارتمان (نسبت به دوره قبل)</b>
+              <div class="hbars">
+                <div class="hbar"><span>قلب</span><div class="track"><i style="--v:100%"></i></div><b>+۱۸٪</b></div>
+                <div class="hbar"><span>رادیوتراپی</span><div class="track"><i style="--v:70%"></i></div><b>+۱۲٪</b></div>
+                <div class="hbar"><span>چشم</span><div class="track"><i style="--v:42%"></i></div><b>+۷٪</b></div>
+                <div class="hbar"><span>ارتوپدی</span><div class="track"><i style="--v:24%"></i></div><b>+۴٪</b></div>
+              </div>
+              <div class="ans-foot"><span>مقایسه با دوره قبل: میانگین رشد ۹٪</span><a href="#kpi" class="mini-link">گزارش جزئیات <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+              <div class="ans-warn"><svg class="ic"><use href="#i-alert"/></svg>محدودیت داده: ۳٪ پرونده‌های ارسالی فاقد کد خطا هستند؛ نتیجه با این قید تفسیر شود.</div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input"><span>نمونه نمایشی گفت‌وگو؛ ورودی فعال نیست</span><svg class="ic"><use href="#i-spark"/></svg></div>
+      </div>
+      <div class="assistant-side">
+        <div class="glass side-card">
+          <h4><svg class="ic c-cyan"><use href="#i-lock"/></svg>کنترل‌های ضروری</h4>
+          <ul class="ticks sm">
+            <li>فقط داده‌ای که کاربر مجوز دیدن آن را دارد</li>
+            <li>پاسخ مبتنی بر KPI و داده تأییدشده، نه حدس مدل زبانی</li>
+            <li>نمایش منبع، زمان به‌روزرسانی و دامنه تحلیل</li>
+            <li>عدم افشای اطلاعات هویتی غیرضروری بیمار / کارمند</li>
+            <li>ثبت پرسش و پاسخ در چارچوب سیاست ممیزی</li>
+          </ul>
+        </div>
+        <blockquote class="glass principle-quote">
+          <span class="eyebrow"><i></i>اصل طراحی</span>
+          <p>دستیار هوشمند «رابط گفت‌وگو با داده‌های معتبر» است؛ جایگزین سیستم ثبت، تشخیص پزشکی یا اختیار مدیر نیست.</p>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 15 · SECURITY ======================= -->
+<section class="sec" id="security">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۵ | اعتماد و کنترل</span>
+      <h2>امنیت، محرمانگی و <span class="grad-cyan">حاکمیت داده</span></h2>
+      <p>داده‌های سلامت، اطلاعات کارکنان و تصاویر دوربین‌ها با کنترل دسترسی، ثبت سوابق استفاده و رعایت محرمانگی مدیریت می‌شوند.</p>
+    </header>
+    <div class="security reveal" data-reveal="up">
+      <div class="sec-shield" aria-hidden="true">
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <div class="shield-core glass"><svg class="ic"><use href="#i-shield"/></svg></div>
+      </div>
+      <div class="sec-grid reveal-group">
+        <div class="glass card s-card"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-key"/></svg></div><h4>هویت و دسترسی</h4><p>RBAC، نقش/واحد، اصل حداقل دسترسی، بازبینی دوره‌ای</p></div>
+        <div class="glass card s-card"><div class="card-ic c-violet"><svg class="ic"><use href="#i-lock"/></svg></div><h4>حفاظت داده</h4><p>رمزنگاری در انتقال و ذخیره، جداسازی محیط‌ها، پشتیبان‌گیری</p></div>
+        <div class="glass card s-card"><div class="card-ic c-gold"><svg class="ic"><use href="#i-doc"/></svg></div><h4>ردپای ممیزی</h4><p>ثبت دسترسی، تغییر، خروجی‌گیری و اقدام‌های حساس</p></div>
+        <div class="glass card s-card"><div class="card-ic c-green"><svg class="ic"><use href="#i-db"/></svg></div><h4>کیفیت و مالکیت</h4><p>مالک داده، متولی شاخص، فرهنگ داده و قواعد کیفیت</p></div>
+        <div class="glass card s-card"><div class="card-ic c-rose"><svg class="ic"><use href="#i-eye"/></svg></div><h4>حریم خصوصی</h4><p>حداقل‌سازی داده، پوشاندن شناسه‌ها و محدودیت تصاویر</p></div>
+        <div class="glass card s-card"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-user-check"/></svg></div><h4>نظارت انسانی</h4><p>تأیید مسئول برای تصمیم‌های حساس درباره بیمار، کارکنان و مالی</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec risk-section" id="risks"><div class="container">
+<header class="sec-head"><span class="eyebrow"><i></i>حاکمیت و کنترل پروژه</span><h2>ریسک‌های پروژه؛ <span class="grad-gold">از پیش‌بینی تا اقدام</span></h2><p>برای هر ریسک، مسئول پیشنهادی، نشانه هشدار، کنترل پیشگیرانه، برنامه جایگزین و شاهد پذیرش تعریف می‌شود.</p></header>
+<div class="risk-overview"><div class="glass risk-matrix-card"><div class="risk-head"><div><small>تصویر اولیه ریسک‌ها</small><h3>ماتریس احتمال و اثر</h3></div><span class="risk-label">ارزیابی مقدماتی</span></div><p class="risk-sub">موقعیت‌ها برآورد اولیه برای گفت‌وگو هستند، نه داده اندازه‌گیری‌شده. پس از شناخت با کمیته راهبری بازبینی می‌شوند.</p>
+<div class="risk-chart" aria-label="ماتریس اولیه احتمال و اثر"><div class="risk-legend-y">اثر ↑</div><div class="risk-matrix" role="group" aria-label="نقاط ریسک، برای مشاهده جزئیات انتخاب کنید">
+<div class="risk-cell r-mid"><span>متوسط / زیاد</span><div><button type="button" data-detail="risk-3" aria-label="جزئیات ریسک امنیت و محرمانگی">۰۳</button><button type="button" data-detail="risk-4" aria-label="جزئیات ریسک تداوم خدمت و بازیابی">۰۴</button><button type="button" data-detail="risk-5" aria-label="جزئیات ریسک خروجی نامعتبر هوش مصنوعی">۰۵</button></div></div><div class="risk-cell r-high"><span>زیاد / زیاد</span><div><button type="button" data-detail="risk-1" aria-label="جزئیات ریسک اتصال به سامانه‌های مبدأ">۰۱</button><button type="button" data-detail="risk-2" aria-label="جزئیات ریسک کیفیت و یکپارچگی داده">۰۲</button></div></div>
+<div class="risk-cell r-low"><span>متوسط / متوسط</span><div><button type="button" data-detail="risk-8" aria-label="جزئیات ریسک خزش محدوده و تغییر اولویت">۰۸</button><button type="button" data-detail="risk-9" aria-label="جزئیات ریسک وابستگی‌های قرارداد و منابع">۰۹</button></div></div><div class="risk-cell r-mid"><span>زیاد / متوسط</span><div><button type="button" data-detail="risk-6" aria-label="جزئیات ریسک پذیرش کاربران و تغییر فرایند">۰۶</button><button type="button" data-detail="risk-7" aria-label="جزئیات ریسک تأخیر در تصمیم و دسترسی">۰۷</button></div></div>
+</div></div><div class="risk-axis">احتمال وقوع ← <span>متوسط</span><span>زیاد</span></div><p class="risk-hint">شماره‌ها با کارت‌های زیر یکسان‌اند؛ هر نقطه را برای برنامه کنترل انتخاب کنید.</p></div>
+<div class="glass risk-loop"><span class="risk-label">مدل عملیاتی کنترل</span><h3>از هشدار تا اطمینان از اقدام</h3><p>پاسخ به ریسک یک وعده نیست؛ چرخه‌ای قابل سنجش و قابل پیگیری است.</p><ol><li><b>۰۱</b><div><strong>پایش و هشدار</strong><small>ثبت نشانه، مالک و زمان پاسخ</small></div></li><li><b>۰۲</b><div><strong>کنترل و اقدام جایگزین</strong><small>پیشگیری، مهار و ارجاع در زمان لازم</small></div></li><li><b>۰۳</b><div><strong>آزمون و پذیرش</strong><small>ثبت شواهد، بازبینی و تصمیم کمیته</small></div></li></ol><div class="risk-note"><svg class="ic"><use href="#i-shield"/></svg><span>هیچ کنترل حرفه‌ای حذف قطعی همه ریسک‌ها را تضمین نمی‌کند؛ هدف، کاهش احتمال و اثر و آمادگی برای پاسخ است.</span></div></div></div>
+<div class="risk-cards"><article class="glass risk-card clickable" data-detail="risk-1" role="button" tabindex="0" aria-label="جزئیات ریسک اتصال به سامانه‌های مبدأ"><div class="risk-card-head"><span class="risk-number">۰۱</span><span class="risk-chip">احتمال بالا · اثر بالا</span></div><h3>اتصال به سامانه‌های مبدأ</h3><p>پیمانکار سامانه مبدأ API یا دسترسی لازم را به‌موقع فراهم نکند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>فناوری اطلاعات بیمارستان و مسئول یکپارچه‌سازی</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>صورت‌جلسه مالکیت داده و دسترسی؛ آزمون فنی API یا فایل امن برای هر مبدأ و ثبت وابستگی پیمانکار.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-2" role="button" tabindex="0" aria-label="جزئیات ریسک کیفیت و یکپارچگی داده"><div class="risk-card-head"><span class="risk-number">۰۲</span><span class="risk-chip">احتمال بالا · اثر بالا</span></div><h3>کیفیت و یکپارچگی داده</h3><p>شناسه‌های ناسازگار، داده ناقص یا تاریخچه ناکافی شاخص‌ها را مخدوش کند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>مالک داده حوزه و مسئول کیفیت داده</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>پروفایل‌سازی داده، تعریف قواعد کیفیت و تطبیق شناسه‌ها؛ تعیین مالک اصلاح در مبدأ.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-3" role="button" tabindex="0" aria-label="جزئیات ریسک امنیت و محرمانگی"><div class="risk-card-head"><span class="risk-number">۰۳</span><span class="risk-chip">احتمال متوسط · اثر بالا</span></div><h3>امنیت و محرمانگی</h3><p>دسترسی غیرمجاز، افشای اطلاعات سلامت یا سوءاستفاده از مجوزها رخ دهد.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>مسئول امنیت بیمارستان و تیم امنیت مجری</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>حداقل دسترسی نقش‌محور، رمزنگاری، ثبت ممیزی، تفکیک محیط‌ها و آزمون امنیت پیش از بهره‌برداری.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-4" role="button" tabindex="0" aria-label="جزئیات ریسک تداوم خدمت و بازیابی"><div class="risk-card-head"><span class="risk-number">۰۴</span><span class="risk-chip">احتمال متوسط · اثر بالا</span></div><h3>تداوم خدمت و بازیابی</h3><p>اختلال زیرساخت یا اتصال، داشبورد و گردش کار را از دسترس خارج کند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>عملیات فناوری اطلاعات بیمارستان و مسئول زیرساخت مجری</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>پایش سلامت و ظرفیت، نسخه پشتیبان، افزونگی متناسب و تمرین بازیابی با اهداف زمانی توافق‌شده.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-5" role="button" tabindex="0" aria-label="جزئیات ریسک خروجی نامعتبر هوش مصنوعی"><div class="risk-card-head"><span class="risk-number">۰۵</span><span class="risk-chip">احتمال متوسط · اثر بالا</span></div><h3>خروجی نامعتبر هوش مصنوعی</h3><p>کمبود داده یا تغییر الگو باعث پیش‌بینی ضعیف، هشدار کاذب یا پاسخ بدون استناد شود.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>مسئول هوش مصنوعی و مالک فرایند بیمارستان</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>کنترل کفایت داده، آزمون خارج از نمونه، سنجش سوگیری و پایش عملکرد؛ درج منبع و محدودیت در پاسخ.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-6" role="button" tabindex="0" aria-label="جزئیات ریسک پذیرش کاربران و تغییر فرایند"><div class="risk-card-head"><span class="risk-number">۰۶</span><span class="risk-chip">احتمال بالا · اثر متوسط</span></div><h3>پذیرش کاربران و تغییر فرایند</h3><p>کاربران به دلیل دشواری استفاده یا ابهام نقش‌ها از سامانه استفاده نکنند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>مدیر تغییر بیمارستان و نمایندگان کاربران</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>طراحی مشارکتی، معرفی کاربران کلیدی، آموزش مبتنی بر نقش و اجرای پایلوت در محیط واقعی.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-7" role="button" tabindex="0" aria-label="جزئیات ریسک تأخیر در تصمیم و دسترسی"><div class="risk-card-head"><span class="risk-number">۰۷</span><span class="risk-chip">احتمال بالا · اثر متوسط</span></div><h3>تأخیر در تصمیم و دسترسی</h3><p>تأخیر در معرفی مالکان، مجوزها یا تصمیم‌گیری باعث توقف فعالیت‌های وابسته شود.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>حامی اجرایی بیمارستان و مدیر پروژه مجری</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>ثبت وابستگی‌ها و مسئول هر تصمیم، تقویم کمیته، مسیر تشدید و پیگیری هفتگی.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-8" role="button" tabindex="0" aria-label="جزئیات ریسک خزش محدوده و تغییر اولویت"><div class="risk-card-head"><span class="risk-number">۰۸</span><span class="risk-chip">احتمال متوسط · اثر متوسط</span></div><h3>خزش محدوده و تغییر اولویت</h3><p>افزایش نیازها یا تغییر اولویت‌ها زمان، هزینه و تعهد تحویل را نامتوازن کند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>مدیر پروژه و کمیته راهبری مشترک</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>ثبت محدوده و تحویل‌دادنی هر فاز، اولویت‌بندی و ارزیابی تغییر پیش از تعهد.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article><article class="glass risk-card clickable" data-detail="risk-9" role="button" tabindex="0" aria-label="جزئیات ریسک وابستگی‌های قرارداد و منابع"><div class="risk-card-head"><span class="risk-number">۰۹</span><span class="risk-chip">احتمال متوسط · اثر متوسط</span></div><h3>وابستگی‌های قرارداد و منابع</h3><p>آماده نبودن منابع انسانی، زیرساخت یا توافق‌های مالی، تعهدات اجرایی را مختل کند.</p><div class="risk-owner"><small>مسئول پیشنهادی</small><b>حامی اجرایی و مدیر قرارداد هر دو طرف</b></div><div class="risk-action"><span>کنترل کلیدی</span><p>برنامه منابع و ظرفیت، تطبیق پرداخت با نقاط تحویل و مشخص‌کردن پیش‌نیازها در قرارداد.</p></div><span class="risk-open">برنامه پاسخ و معیار پذیرش ←</span></article></div><p class="risk-disclaimer">سطوح و مسئولان پیشنهاد اولیه‌اند. آستانه‌ها، مهلت پاسخ، منابع، SLA و ریسک باقیمانده پس از شناسایی و توافق طرفین نهایی و دوره‌ای بازبینی می‌شوند.</p></div></section>
+
+<!-- ======================= 16 · ROADMAP ======================= -->
+<section class="sec" id="roadmap">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۶ | برنامه اجرا</span>
+      <h2>نقشه راه پیشنهادی؛ <span class="grad-gold">تحویل مرحله‌ای و قابل سنجش</span></h2>
+    </header>
+    <div class="roadmap reveal" data-reveal="up">
+      <div class="rm-track" aria-hidden="true"><i id="rmFill"></i></div>
+      <ol class="rm-steps">
+        <li class="glass rm"><span class="rm-phase">فاز اول</span><h4>شناخت و MVP مدیریتی</h4><span class="rm-dur">ماه ۱ تا ۶</span><ul><li>شناخت و اتصال اولیه</li><li>داشبورد آزمایشی و دستیار متنی</li></ul></li>
+        <li class="glass rm"><span class="rm-phase">فاز دوم</span><h4>زیرساخت و داشبوردها</h4><span class="rm-dur">ماه ۷ تا ۱۱</span><ul><li>منابع اصلی و شاخص‌های مصوب</li><li>سه سطح داشبورد و اتصال AI</li></ul></li>
+        <li class="glass rm"><span class="rm-phase">فاز سوم</span><h4>توسعه عملیاتی</h4><span class="rm-dur">ماه ۱۲ تا ۱۶</span><ul><li>زیرسیستم‌ها و کارتابل‌ها</li><li>فرایندها و گردش‌کار الکترونیکی</li></ul></li>
+        <li class="glass rm"><span class="rm-phase">فاز چهارم</span><h4>هوشمندی اختصاصی</h4><span class="rm-dur">ماه ۱۷ تا ۱۹</span><ul><li>دستیار پیش‌بین با نظارت انسانی</li><li>توسعه داده برخط ۶۱ دپارتمان</li></ul></li>
+        <li class="glass rm"><span class="rm-phase">فاز پنجم</span><h4>پشتیبانی و تکامل</h4><span class="rm-dur">ماه ۲۰ تا ۲۵</span><ul><li>پشتیبانی و نگهداری SLA</li><li>توسعه مبتنی بر نیاز بیمارستان</li></ul></li>
+      </ol>
+      <p class="rm-note">برنامه در قالب قرارداد واحد و تحویل مرحله‌ای است؛ جزئیات اجرایی و معیارهای پذیرش با کارگروه مشترک نهایی می‌شود.</p>
+    </div>
+
+    <div class="prereq glass reveal" data-reveal="up">
+      <div class="prereq-head"><svg class="ic c-gold"><use href="#i-eye"/></svg><div><b>پیش‌نیازهای کشف</b><small>مواردی که باید در فاز شناخت راستی‌آزمایی شوند</small></div></div>
+      <ul class="prereq-list reveal-group">
+        <li>فهرست دقیق سامانه‌ها، نسخه، پیمانکار، مالک و امکان API / خروجی‌گیری</li>
+        <li>شناسه‌های مشترک بیمار، پرونده، پزشک، پرسنل، دپارتمان، خدمت، بیمه و کالا</li>
+        <li>تاریخچه قابل دسترس و کیفیت داده هر حوزه؛ میزان داده ناقص / تکراری</li>
+        <li>فرایند واقعی ارسال اسناد، کدینگ خدمات، کسورات و وصول در قراردادهای بیمه</li>
+        <li>تعریف نیاز نیروی انسانی و پوشش شیفت به تفکیک واحد، نقش و زمان</li>
+        <li>ساختار کدینگ اقلام، انبارها، نقطه سفارش، مصرف و زمان تأمین</li>
+        <li>سیاست نگهداری داده، محل استقرار، سطح دسترسی، لاگ و الزامات امنیتی</li>
+        <li>شاخص‌های مصوب مدیریت و آستانه‌هایی که باید هشدار ایجاد کنند</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="phasing"><div class="container">
+<header class="sec-head"><span class="eyebrow"><i></i>برنامه مالی و اجرایی</span><h2>فازبندی اجرا و <span class="grad-gold">تسهیم بودجه</span></h2><p>یک قرارداد یکپارچه، تحویل مرحله‌ای و پرداخت هر فاز بر اساس نقاط تحویل و تأیید طبق قرارداد.</p></header>
+<div class="budget-summary glass"><div><small>ارزش کل قرارداد</small><strong>۲۵۰٬۰۰۰٬۰۰۰٬۰۰۰ <em>ریال</em></strong></div><div><small>مدت کل پروژه</small><strong>۲۵ <em>ماه</em></strong></div><div><small>ساختار پرداخت</small><strong>۵ <em>فاز اجرایی</em></strong></div></div>
+<div class="phase-grid">
+<article class="glass phase clickable" data-detail="ph-1" role="button" tabindex="0"><span class="phase-k">فاز ۰۱ · ماه ۱ تا ۶</span><h3>شناخت و MVP مدیریتی</h3><div class="phase-numbers"><b>۳۰٪</b><span>۶ ماه</span><span>۷۵٬۰۰۰٬۰۰۰٬۰۰۰ ریال</span></div><p>شناخت اولویت‌محور، زیرساخت اتصال اولیه، داشبورد آزمایشی مدیرعامل و حوزه‌های منتخب، دستیار متنی متصل به داده‌های مجاز.</p><span class="phase-more">مشاهده فعالیت‌ها و معیارهای پذیرش ←</span></article>
+<div class="phase-subs"><button class="glass phase-sub" data-detail="ph-1a"><b>زیرسیستم ۱ · شناخت و زیرساخت اولیه</b><span>۱۵٪ · ۳۷٬۵۰۰٬۰۰۰٬۰۰۰ ریال</span><small>فاز صفر، ارزیابی زیرساخت و اتصال اولیه ←</small></button><button class="glass phase-sub" data-detail="ph-1b"><b>زیرسیستم ۲ · MVP مدیریتی</b><span>۱۵٪ · ۳۷٬۵۰۰٬۰۰۰٬۰۰۰ ریال</span><small>داشبورد، کشف گلوگاه و تحلیل با کمک AI ←</small></button></div>
+<article class="glass phase clickable" data-detail="ph-2" role="button" tabindex="0"><span class="phase-k">فاز ۰۲ · ماه ۷ تا ۱۱</span><h3>زیرساخت، شاخص و داشبورد</h3><div class="phase-numbers"><b>۳۰٪</b><span>۵ ماه</span><span>۷۵٬۰۰۰٬۰۰۰٬۰۰۰ ریال</span></div><p>اتصال منابع اصلی، نهایی‌سازی KPI و داشبوردهای سه سطح مدیریت کلان، مدیران عملیاتی و کارشناسان/کاربران اجرایی با یکپارچگی AI.</p><span class="phase-more">جزئیات فاز و تحویل ←</span></article>
+<article class="glass phase clickable" data-detail="ph-3" role="button" tabindex="0"><span class="phase-k">فاز ۰۳ · ماه ۱۲ تا ۱۶</span><h3>عملیاتی‌سازی و کارتابل‌ها</h3><div class="phase-numbers"><b>۳۰٪</b><span>۵ ماه</span><span>۷۵٬۰۰۰٬۰۰۰٬۰۰۰ ریال</span></div><p>زیرسیستم‌های عملیاتی، کارتابل‌های مرکزی، فرآیندهای اصلی گردش داده و گردش‌کار الکترونیکی.</p><span class="phase-more">جزئیات فاز و تحویل ←</span></article>
+<article class="glass phase clickable" data-detail="ph-4" role="button" tabindex="0"><span class="phase-k">فاز ۰۴ · ماه ۱۷ تا ۱۹</span><h3>هوش اختصاصی بیمارستان</h3><div class="phase-numbers"><b>۵٪</b><span>۳ ماه</span><span>۱۲٬۵۰۰٬۰۰۰٬۰۰۰ ریال</span></div><p>تکامل AI اختصاصی بیمارستان نور و دستیارهای پیش‌بین، داده برخط ۶۱ دپارتمان و تکمیل ماژول‌های اختصاصی.</p><span class="phase-more">جزئیات فاز و تحویل ←</span></article>
+<article class="glass phase clickable" data-detail="ph-5" role="button" tabindex="0"><span class="phase-k">فاز ۰۵ · ماه ۲۰ تا ۲۵</span><h3>پشتیبانی و توسعه تکاملی</h3><div class="phase-numbers"><b>۵٪</b><span>۶ ماه</span><span>۱۲٬۵۰۰٬۰۰۰٬۰۰۰ ریال</span></div><p>پشتیبانی، نگهداری با SLA توافق‌شده، بهبود حاکمیت و توسعه مبتنی بر نیاز بیمارستان.</p><span class="phase-more">جزئیات فاز و تحویل ←</span></article>
+</div><p class="phase-disclaimer">پرداخت‌ها پس از تحویل و پذیرش هر مرحله مطابق مفاد قرارداد انجام می‌شود؛ جزئیات صورت‌وضعیت، SLA و معیارهای پذیرش در قرارداد نهایی توافق خواهد شد. توسعه برخط ۶۱ دپارتمان وابسته به آمادگی منابع و مجوزهای اتصال است.</p>
+</div></section>
+
+<!-- ======================= 17 · DELIVERABLES ======================= -->
+<section class="sec" id="deliverables">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۷ | خروجی قابل تحویل</span>
+      <h2>تحویل‌دادنی‌ها و <span class="grad-cyan">معیار موفقیت</span></h2>
+    </header>
+    <div class="deliverables reveal-group">
+      <div class="glass del"><div class="del-head"><div class="card-ic c-cyan"><svg class="ic"><use href="#i-doc"/></svg></div><h4>مستندات و طراحی</h4></div><ul class="ticks"><li>نقشه سامانه‌ها و جریان داده</li><li>فرهنگ داده و شناسنامه KPI</li><li>معماری و مدل امنیت</li><li>نقشه راه اجرایی و اولویت‌بندی</li></ul></div>
+      <div class="glass del"><div class="del-head"><div class="card-ic c-gold"><svg class="ic"><use href="#i-grid"/></svg></div><h4>محصول نرم‌افزاری</h4></div><ul class="ticks"><li>داشبورد مدیریتی تعاملی</li><li>داشبورد تحلیلی حوزه‌ها</li><li>پرتال عملیاتی و کارتابل</li><li>موتور شاخص و هشدار</li><li>گزارش و خروجی قابل ردیابی</li></ul></div>
+      <div class="glass del"><div class="del-head"><div class="card-ic c-green"><svg class="ic"><use href="#i-check"/></svg></div><h4>معیارهای پذیرش</h4></div><ul class="ticks"><li>تطبیق KPI با محاسبه مرجع</li><li>تازگی و کامل‌بودن داده مشخص</li><li>کنترل دسترسی آزموده‌شده</li><li>قابلیت ردیابی هر عدد</li><li>پذیرش کاربران کلیدی</li></ul></div>
+    </div>
+    <blockquote class="quote glass reveal" data-reveal="up">
+      <span class="quote-mark">”</span>
+      موفقیت فقط با تعداد داشبورد سنجیده نمی‌شود؛ با <b>کاهش زمان کشف مسئله</b>، <b>شفافیت مسئولیت</b> و <b>افزایش قابلیت اقدام</b> سنجیده خواهد شد.
+    </blockquote>
+  </div>
+</section>
+
+<!-- ======================= 18 · DECISIONS ======================= -->
+<section class="sec" id="decisions">
+  <div class="container">
+    <header class="sec-head reveal" data-reveal="up">
+      <span class="eyebrow"><i></i>۱۸ | درخواست تصمیم</span>
+      <h2>برای شروع، <span class="grad-gold">چه تصمیم‌هایی</span> از مدیریت نیاز داریم؟</h2>
+    </header>
+    <ol class="decisions reveal-group">
+      <li class="glass dec"><span class="dec-n">۱</span><div><h4>حامی اجرایی</h4><p>تعیین اسپانسر مدیریتی و کمیته راهبری</p></div><svg class="ic dec-ic c-cyan"><use href="#i-flag"/></svg></li>
+      <li class="glass dec"><span class="dec-n">۲</span><div><h4>مالکان حوزه</h4><p>معرفی نماینده منابع انسانی، بیمه، دارو/تأمین، فناوری اطلاعات و مالی</p></div><svg class="ic dec-ic c-gold"><use href="#i-users"/></svg></li>
+      <li class="glass dec"><span class="dec-n">۳</span><div><h4>دسترسی کنترل‌شده</h4><p>اجازه بررسی سامانه‌ها، مستندات، نمونه داده و APIها</p></div><svg class="ic dec-ic c-violet"><use href="#i-key"/></svg></li>
+      <li class="glass dec"><span class="dec-n">۴</span><div><h4>اولویت MVP</h4><p>انتخاب ۲ حوزه برای پایلوت همراه داشبورد کلی</p></div><svg class="ic dec-ic c-green"><use href="#i-target"/></svg></li>
+      <li class="glass dec"><span class="dec-n">۵</span><div><h4>شاخص‌های موفقیت</h4><p>توافق بر KPI، تعریف، منبع و معیار پذیرش</p></div><svg class="ic dec-ic c-rose"><use href="#i-chart"/></svg></li>
+    </ol>
+    <div class="cta-box glass reveal" data-reveal="up">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <span class="eyebrow"><i></i>پیشنهاد شروع</span>
+      <h3>فاز شناخت و طراحی MVP را با <span class="grad-cyan">کارگروه مشترک</span> بیمارستان و تیم اجرا آغاز کنیم.</h3>
+      <div class="hero-cta">
+        <a href="#top" class="btn btn-primary magnetic"><span>بازگشت به ابتدا</span><svg class="ic"><use href="#i-up"/></svg></a>
+        <a href="#roadmap" class="btn btn-ghost magnetic"><svg class="ic"><use href="#i-cal"/></svg><span>مرور نقشه راه</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CLOSING ======================= -->
+<section class="closing" id="closing">
+  <div class="container">
+    <div class="closing-inner reveal" data-reveal="up">
+      <div class="closing-badge glass"><svg class="ic"><use href="#i-heart"/></svg></div>
+      <p class="closing-text">هدف نهایی، ساخت یک نرم‌افزار دیگر نیست.<br>هدف، ایجاد یک <span class="grad-cyan">لایه هوشمند و قابل اعتماد</span> برای اداره بهتر بیمارستان است؛ لایه‌ای که داده را به بینش، بینش را به اقدام و اقدام را به <span class="grad-gold">نتیجه</span> تبدیل کند.</p>
+      <div class="closing-flow reveal-group">
+        <span class="cf glass">داده</span><svg class="ic cf-arrow"><use href="#i-arrow"/></svg>
+        <span class="cf glass">بینش</span><svg class="ic cf-arrow"><use href="#i-arrow"/></svg>
+        <span class="cf glass">اقدام</span><svg class="ic cf-arrow"><use href="#i-arrow"/></svg>
+        <span class="cf glass gold">نتیجه</span>
+      </div>
+      <p class="closing-thanks">سپاسگزارم | آماده دریافت نظرها و تعیین گام اجرایی</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="f-col f-brand">
+      <div class="f-logos">
+        <span class="f-sepeh-wrap"><img src="{{IMG_SEPEH_FULL}}" alt="پژوهشکده سپه — پژوهشگاه مواد و انرژی" class="f-sepeh"></span>
+        <span class="f-sep"></span>
+        <img src="{{IMG_NOOR}}" alt="بیمارستان نور شهریار" class="f-noor">
+      </div>
+      <p>پیشنهاد فنی و اجرایی پلتفرم یکپارچه پایش، تحلیل و هوشمندسازی بیمارستان؛ ارائه به مدیرعامل شرکت توسعه بیمارستان.</p>
+    </div>
+    <div class="f-col">
+      <h5>راهکار</h5>
+      <ul><li><a href="#vision">چشم‌انداز</a></li><li><a href="#transform">تحول عملیاتی</a></li><li><a href="#experiences">سه تجربه کاربری</a></li><li><a href="#architecture">معماری سامانه</a></li><li><a href="#pipeline">الگوریتم داده</a></li></ul>
+    </div>
+    <div class="f-col">
+      <h5>دامنه و هوش</h5>
+      <ul><li><a href="#domains">حوزه‌های اولویت‌دار</a></li><li><a href="#process">چرخه بیمه و درآمد</a></li><li><a href="#ai">سطوح هوش مصنوعی</a></li><li><a href="#assistant">دستیار هوشمند</a></li><li><a href="#security">امنیت و حاکمیت داده</a></li></ul>
+    </div>
+    <div class="f-col">
+      <h5>اجرا</h5>
+      <ul><li><a href="#phasing">فازبندی و بودجه</a></li><li><a href="#risks">ریسک‌های پروژه</a></li><li><a href="#roadmap">برنامه اجرا</a></li><li><a href="#deliverables">تحویل‌دادنی‌ها</a></li><li><a href="#decisions">درخواست تصمیم</a></li><li><a href="#kpi">شناسنامه KPI</a></li></ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© ۱۴۰۵ پژوهشکده سپه · پژوهشگاه مواد و انرژی — مجری طرح</span>
+    <span>نسخه جلسه مدیریتی · ۰۱</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<dialog id="detailDialog" aria-labelledby="detailTitle"><div class="detail-shell"><div class="detail-top"><nav id="detailCrumbs" aria-label="مسیر جزئیات"></nav><button type="button" id="detailClose" aria-label="بستن جزئیات">×</button></div><div id="detailContent"></div></div></dialog>
+<dialog id="searchDialog" aria-label="جست‌وجو در محتوای سایت"><div class="search-panel"><div class="search-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.7" cy="10.7" r="6.5"/><path d="m16 16 4 4"/></svg><label class="sr-only" for="searchInput">عبارت جست‌وجو</label><input id="searchInput" type="search" autocomplete="off" placeholder="در سایت جست‌وجو کنید…"><button type="button" id="searchClose" aria-label="بستن جست‌وجو">ESC</button></div><div class="search-info"><span id="searchCount" aria-live="polite">بخش‌ها و جزئیات پروژه را جست‌وجو کنید</span><span>جست‌وجوی محلی و امن</span></div><div id="searchResults" class="search-results"></div><div class="search-bottom"><span>↑ ↓ پیمایش</span><span>Enter انتخاب</span><span>Esc بستن</span></div></div></dialog>
+<script src="js/main.js"></script>
+</body>
+</html>
