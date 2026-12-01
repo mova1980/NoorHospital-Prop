@@ -24,9 +24,9 @@ def data_uri(path: pathlib.Path) -> str:
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
 html = (SRC / "index.template.html").read_text(encoding="utf-8")
-# Only reference licensed Peyda weights actually supplied by the customer.
-html = re.sub(r'@font-face\{font-family:"Peyda";src:url\("fonts/(Peyda-\d+\.woff2)"\)[^}]*\}',
-              lambda m: m.group(0) if (ROOT / "fonts" / m.group(1)).is_file() else "", html)
+# Keep Peyda @font-face declarations even if the font files are not present
+# during the build. Fonts can be added later without rebuilding index.html;
+# browsers use the embedded Vazirmatn fallback when a requested file is absent.
 css = (SRC / "style.css").read_text(encoding="utf-8")
 js = (SRC / "details.js").read_text(encoding="utf-8") + "\n" + (SRC / "main.js").read_text(encoding="utf-8") + "\n" + (SRC / "drilldown.js").read_text(encoding="utf-8") + "\n" + (SRC / "search.js").read_text(encoding="utf-8")
 
